@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bar Rocco</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b0101a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bar Rocco">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<style>
+@font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url(caratteri/barlow-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(caratteri/barlow-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 700; font-display: swap; src: url(caratteri/barlow-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-display: swap; src: url(caratteri/barlow-condensed-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Lilita One'; font-weight: 400; font-display: swap; src: url(caratteri/lilita-one-latin-400-normal.woff2) format('woff2'); }
+html, body, #app { height: 100%; margin: 0; background: #0b0a12; overscroll-behavior: none; }
+#app { height: 100dvh; }
+button, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { user-select: none; -webkit-user-select: none; }
+:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+input[type=date], input[type=time] { -webkit-appearance: none; appearance: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="schermate"><!-- SCHERMATE --></template>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="motore.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

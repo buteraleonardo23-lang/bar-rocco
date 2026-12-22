@@ -1,0 +1,20 @@
+# Il piano gratuito di Supabase va in pausa dopo circa 7 giorni fermi: questo controllo lo tiene sveglio nei giorni di riposo del circo.
+# GitHub spegne i controlli automatici dopo 60 giorni senza modifiche: per questo ogni volta aggiorna la data in sveglia.txt.
+name: Tieni sveglio Supabase
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sveglia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          url=$(grep -o 'https://[^'"'"']*' config.js); chiave=$(grep -o 'sb_publishable_[^'"'"']*' config.js)
+          curl -fsS -X POST "$url/rest/v1/rpc/serve_primo_accesso" -H "apikey: $chiave"
+          date -u +%F > sveglia.txt
+          git config user.name 'Sveglia automatica'; git config user.email 'actions@users.noreply.github.com'
+          git add sveglia.txt; git diff --cached --quiet || { git commit -m 'Supabase sveglio'; git push; }
